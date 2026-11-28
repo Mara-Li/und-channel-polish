@@ -1,3 +1,5 @@
 node_modules
+# Committed to the `release` branch only, by .github/workflows/release.yml.
+plugins/*/dist/
 *.log
 .DS_Store

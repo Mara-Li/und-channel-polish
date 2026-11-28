@@ -21,7 +21,28 @@ bun run dev
 bun run build
 ```
 
-Builds every addon once into its `dist/` directory.
+Builds every addon once into its `dist/` directory. `main` ignores `dist/`: only the release workflow commits it.
+
+## Releasing
+
+1. Set the new `version` in `plugins/channel-polish/manifest.json`, then commit and push to `main`.
+2. Tag that commit with the same version and push the tag:
+
+    ```sh
+    git tag v1.2.0
+    git push origin v1.2.0
+    ```
+
+    The [release workflow](.github/workflows/release.yml) checks and builds the addon, then commits its `dist/` to the `release` branch.
+
+3. Once the workflow has passed, submit the build for review (`bunx ubd auth login` the first time):
+
+    ```sh
+    git switch release
+    git pull --ff-only
+    bunx ubd publish --addon mara-li.channel-polish --ref release
+    git switch main
+    ```
 
 ## Learn more
 
