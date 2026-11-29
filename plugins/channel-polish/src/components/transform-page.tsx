@@ -23,6 +23,13 @@ export function TransformPage({ value, onChange }: TransformPageProps) {
 					value={value.noFancy}
 					onValueChange={(noFancy: boolean) => onChange({ noFancy })}
 				/>
+				<ui.InputRow
+					label={messages.KEPT_CHARACTERS}
+					subLabel={messages.KEPT_CHARACTERS_SUBTITLE}
+					value={value.keptCharacters}
+					disabled={!value.noFancy}
+					onChange={(keptCharacters) => onChange({ keptCharacters })}
+				/>
 				<ui.SwitchRow
 					label={messages.REPLACE_HYPHEN}
 					value={value.replaceHyphen}

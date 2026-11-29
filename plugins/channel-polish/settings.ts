@@ -12,6 +12,11 @@ export default defineSettings({
 				title: 'NO_FANCY',
 				subtitle: 'NO_FANCY_SUBTITLE',
 			}),
+			keptCharacters: setting.string({
+				default: '│, ┃, ・',
+				title: 'KEPT_CHARACTERS',
+				subtitle: 'KEPT_CHARACTERS_SUBTITLE',
+			}),
 			replaceHyphen: setting.boolean({ default: false, title: 'REPLACE_HYPHEN' }),
 			casing: setting.choice({
 				default: 'none',
@@ -35,6 +40,11 @@ export default defineSettings({
 				default: true,
 				title: 'NO_FANCY',
 				subtitle: 'NO_FANCY_SUBTITLE',
+			}),
+			keptCharacters: setting.string({
+				default: '│, ┃, ・',
+				title: 'KEPT_CHARACTERS',
+				subtitle: 'KEPT_CHARACTERS_SUBTITLE',
 			}),
 			replaceHyphen: setting.boolean({ default: false, title: 'REPLACE_HYPHEN' }),
 			casing: setting.choice({
@@ -60,6 +70,11 @@ export default defineSettings({
 				title: 'NO_FANCY',
 				subtitle: 'NO_FANCY_SUBTITLE',
 			}),
+			keptCharacters: setting.string({
+				default: '│, ┃, ・',
+				title: 'KEPT_CHARACTERS',
+				subtitle: 'KEPT_CHARACTERS_SUBTITLE',
+			}),
 			replaceHyphen: setting.boolean({ default: false, title: 'REPLACE_HYPHEN' }),
 			casing: setting.choice({
 				default: 'none',
@@ -83,6 +98,11 @@ export default defineSettings({
 				default: true,
 				title: 'NO_FANCY',
 				subtitle: 'NO_FANCY_SUBTITLE',
+			}),
+			keptCharacters: setting.string({
+				default: '│, ┃, ・',
+				title: 'KEPT_CHARACTERS',
+				subtitle: 'KEPT_CHARACTERS_SUBTITLE',
 			}),
 			replaceHyphen: setting.boolean({ default: false, title: 'REPLACE_HYPHEN' }),
 			casing: setting.choice({
@@ -108,6 +128,11 @@ export default defineSettings({
 				title: 'NO_FANCY',
 				subtitle: 'NO_FANCY_SUBTITLE',
 			}),
+			keptCharacters: setting.string({
+				default: '│, ┃, ・',
+				title: 'KEPT_CHARACTERS',
+				subtitle: 'KEPT_CHARACTERS_SUBTITLE',
+			}),
 			replaceHyphen: setting.boolean({ default: false, title: 'REPLACE_HYPHEN' }),
 			casing: setting.choice({
 				default: 'none',
@@ -131,6 +156,11 @@ export default defineSettings({
 				default: true,
 				title: 'NO_FANCY',
 				subtitle: 'NO_FANCY_SUBTITLE',
+			}),
+			keptCharacters: setting.string({
+				default: '│, ┃, ・',
+				title: 'KEPT_CHARACTERS',
+				subtitle: 'KEPT_CHARACTERS_SUBTITLE',
 			}),
 			replaceHyphen: setting.boolean({ default: false, title: 'REPLACE_HYPHEN' }),
 			casing: setting.choice({
@@ -156,6 +186,11 @@ export default defineSettings({
 				title: 'NO_FANCY',
 				subtitle: 'NO_FANCY_SUBTITLE',
 			}),
+			keptCharacters: setting.string({
+				default: '│, ┃, ・',
+				title: 'KEPT_CHARACTERS',
+				subtitle: 'KEPT_CHARACTERS_SUBTITLE',
+			}),
 			replaceHyphen: setting.boolean({ default: false, title: 'REPLACE_HYPHEN' }),
 			casing: setting.choice({
 				default: 'none',
@@ -180,6 +215,11 @@ export default defineSettings({
 				title: 'NO_FANCY',
 				subtitle: 'NO_FANCY_SUBTITLE',
 			}),
+			keptCharacters: setting.string({
+				default: '│, ┃, ・',
+				title: 'KEPT_CHARACTERS',
+				subtitle: 'KEPT_CHARACTERS_SUBTITLE',
+			}),
 			replaceHyphen: setting.boolean({ default: false, title: 'REPLACE_HYPHEN' }),
 			casing: setting.choice({
 				default: 'none',
@@ -203,6 +243,11 @@ export default defineSettings({
 				default: true,
 				title: 'NO_FANCY',
 				subtitle: 'NO_FANCY_SUBTITLE',
+			}),
+			keptCharacters: setting.string({
+				default: '│, ┃, ・',
+				title: 'KEPT_CHARACTERS',
+				subtitle: 'KEPT_CHARACTERS_SUBTITLE',
 			}),
 			replaceHyphen: setting.boolean({ default: false, title: 'REPLACE_HYPHEN' }),
 			casing: setting.choice({

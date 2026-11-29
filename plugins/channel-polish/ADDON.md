@@ -15,8 +15,8 @@ Your channels are not renamed: only what you see changes.
 ## :sparkle: What it does
 
 - `𝑳𝒊𝒌𝒆-𝑻𝒉𝒊𝒔` becomes `Like-This`.
-- `💬┃𝗴𝗲𝗻𝗲𝗿𝗮𝗹-ᴄʜᴀᴛ` becomes `💬general-chat`: decorative letters turn into plain ones, separators such as `┃` and `・` go, and emoji stay.
-- With hyphens replaced and each word capitalized, the same name becomes `💬General Chat`.
+- `💬┃𝗴𝗲𝗻𝗲𝗿𝗮𝗹-ᴄʜᴀᴛ` becomes `💬┃general-chat`: decorative letters turn into plain ones, while emoji and the `┃` separator stay.
+- With hyphens replaced and each word capitalized, the same name becomes `💬┃General Chat`.
 
 ## :eye: Editing a channel
 
@@ -34,6 +34,7 @@ Each kind of channel has its own settings:
 For each of them:
 
 - **Replace fancy Unicode**: turns decorative letters into plain ones and removes decorative symbols. On by default.
+- **Characters to keep**: characters that **Replace fancy Unicode** leaves as written, separated by commas. It starts with the `│, ┃, ・` separators; delete one to remove it from names, or add your own.
 - **Replace hyphens with spaces**: off by default.
 - **Letter case**: how names are capitalized.
     - **Unchanged**, the default.
@@ -57,7 +58,7 @@ A server can ignore the global settings. In the plugin's settings, choose **Add 
 
 ## :triangle-warning: Good to know
 
-- **Replace fancy Unicode** only keeps Latin letters, including common accented ones, currency symbols, common punctuation and emoji. It removes other writing systems, such as Cyrillic, Greek or Japanese, and some accented letters, such as the Vietnamese ones. Turn it off for the kinds of channel that use them.
+- **Replace fancy Unicode** only keeps Latin letters, including common accented ones, currency symbols, common punctuation, emoji and your characters to keep. It removes other writing systems, such as Cyrillic, Greek or Japanese, and some accented letters, such as the Vietnamese ones. Turn it off for the kinds of channel that use them, or add the few characters you need to the ones to keep.
 - A name made only of removed characters is shown unchanged.
 - Do not enable this plugin together with another one that rewrites channel names.
 

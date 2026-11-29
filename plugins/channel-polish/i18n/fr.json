@@ -10,6 +10,8 @@
 	"GROUP_DM": "Groupes de messages privés",
 	"NO_FANCY": "Remplacer l'Unicode fantaisie",
 	"NO_FANCY_SUBTITLE": "Transforme les lettres décoratives en lettres simples et retire les symboles décoratifs.",
+	"KEPT_CHARACTERS": "Caractères à conserver",
+	"KEPT_CHARACTERS_SUBTITLE": "Caractères Unicode jamais remplacés ni retirés, séparés par des virgules.",
 	"REPLACE_HYPHEN": "Remplacer les tirets par des espaces",
 	"CASING": "Casse des lettres",
 	"CASING_NONE": "Inchangée",

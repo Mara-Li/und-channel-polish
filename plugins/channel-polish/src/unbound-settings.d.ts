@@ -142,6 +142,12 @@ declare module '@unbound-app/settings' {
 			 */
 			noFancy: boolean;
 			/**
+			 * Characters to keep
+			 *
+			 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+			 */
+			keptCharacters: string;
+			/**
 			 * Replace hyphens with spaces
 			 */
 			replaceHyphen: boolean;
@@ -160,6 +166,12 @@ declare module '@unbound-app/settings' {
 			 * Turn decorative letters into plain ones and remove decorative symbols.
 			 */
 			noFancy: boolean;
+			/**
+			 * Characters to keep
+			 *
+			 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+			 */
+			keptCharacters: string;
 			/**
 			 * Replace hyphens with spaces
 			 */
@@ -180,6 +192,12 @@ declare module '@unbound-app/settings' {
 			 */
 			noFancy: boolean;
 			/**
+			 * Characters to keep
+			 *
+			 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+			 */
+			keptCharacters: string;
+			/**
 			 * Replace hyphens with spaces
 			 */
 			replaceHyphen: boolean;
@@ -198,6 +216,12 @@ declare module '@unbound-app/settings' {
 			 * Turn decorative letters into plain ones and remove decorative symbols.
 			 */
 			noFancy: boolean;
+			/**
+			 * Characters to keep
+			 *
+			 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+			 */
+			keptCharacters: string;
 			/**
 			 * Replace hyphens with spaces
 			 */
@@ -218,6 +242,12 @@ declare module '@unbound-app/settings' {
 			 */
 			noFancy: boolean;
 			/**
+			 * Characters to keep
+			 *
+			 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+			 */
+			keptCharacters: string;
+			/**
 			 * Replace hyphens with spaces
 			 */
 			replaceHyphen: boolean;
@@ -236,6 +266,12 @@ declare module '@unbound-app/settings' {
 			 * Turn decorative letters into plain ones and remove decorative symbols.
 			 */
 			noFancy: boolean;
+			/**
+			 * Characters to keep
+			 *
+			 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+			 */
+			keptCharacters: string;
 			/**
 			 * Replace hyphens with spaces
 			 */
@@ -256,6 +292,12 @@ declare module '@unbound-app/settings' {
 			 */
 			noFancy: boolean;
 			/**
+			 * Characters to keep
+			 *
+			 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+			 */
+			keptCharacters: string;
+			/**
 			 * Replace hyphens with spaces
 			 */
 			replaceHyphen: boolean;
@@ -275,6 +317,12 @@ declare module '@unbound-app/settings' {
 			 */
 			noFancy: boolean;
 			/**
+			 * Characters to keep
+			 *
+			 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+			 */
+			keptCharacters: string;
+			/**
 			 * Replace hyphens with spaces
 			 */
 			replaceHyphen: boolean;
@@ -293,6 +341,12 @@ declare module '@unbound-app/settings' {
 			 * Turn decorative letters into plain ones and remove decorative symbols.
 			 */
 			noFancy: boolean;
+			/**
+			 * Characters to keep
+			 *
+			 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+			 */
+			keptCharacters: string;
 			/**
 			 * Replace hyphens with spaces
 			 */
@@ -317,6 +371,12 @@ declare module '@unbound-app/settings' {
 		 */
 		"guildText.noFancy": boolean;
 		/**
+		 * Characters to keep
+		 *
+		 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+		 */
+		"guildText.keptCharacters": string;
+		/**
 		 * Replace hyphens with spaces
 		 */
 		"guildText.replaceHyphen": boolean;
@@ -334,6 +394,12 @@ declare module '@unbound-app/settings' {
 		 * Turn decorative letters into plain ones and remove decorative symbols.
 		 */
 		"guildVoice.noFancy": boolean;
+		/**
+		 * Characters to keep
+		 *
+		 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+		 */
+		"guildVoice.keptCharacters": string;
 		/**
 		 * Replace hyphens with spaces
 		 */
@@ -353,6 +419,12 @@ declare module '@unbound-app/settings' {
 		 */
 		"guildForum.noFancy": boolean;
 		/**
+		 * Characters to keep
+		 *
+		 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+		 */
+		"guildForum.keptCharacters": string;
+		/**
 		 * Replace hyphens with spaces
 		 */
 		"guildForum.replaceHyphen": boolean;
@@ -370,6 +442,12 @@ declare module '@unbound-app/settings' {
 		 * Turn decorative letters into plain ones and remove decorative symbols.
 		 */
 		"mediaChannel.noFancy": boolean;
+		/**
+		 * Characters to keep
+		 *
+		 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+		 */
+		"mediaChannel.keptCharacters": string;
 		/**
 		 * Replace hyphens with spaces
 		 */
@@ -389,6 +467,12 @@ declare module '@unbound-app/settings' {
 		 */
 		"guildCategory.noFancy": boolean;
 		/**
+		 * Characters to keep
+		 *
+		 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+		 */
+		"guildCategory.keptCharacters": string;
+		/**
 		 * Replace hyphens with spaces
 		 */
 		"guildCategory.replaceHyphen": boolean;
@@ -406,6 +490,12 @@ declare module '@unbound-app/settings' {
 		 * Turn decorative letters into plain ones and remove decorative symbols.
 		 */
 		"announcementThread.noFancy": boolean;
+		/**
+		 * Characters to keep
+		 *
+		 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+		 */
+		"announcementThread.keptCharacters": string;
 		/**
 		 * Replace hyphens with spaces
 		 */
@@ -425,6 +515,12 @@ declare module '@unbound-app/settings' {
 		 */
 		"publicThread.noFancy": boolean;
 		/**
+		 * Characters to keep
+		 *
+		 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+		 */
+		"publicThread.keptCharacters": string;
+		/**
 		 * Replace hyphens with spaces
 		 */
 		"publicThread.replaceHyphen": boolean;
@@ -443,6 +539,12 @@ declare module '@unbound-app/settings' {
 		 */
 		"privateThread.noFancy": boolean;
 		/**
+		 * Characters to keep
+		 *
+		 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+		 */
+		"privateThread.keptCharacters": string;
+		/**
 		 * Replace hyphens with spaces
 		 */
 		"privateThread.replaceHyphen": boolean;
@@ -460,6 +562,12 @@ declare module '@unbound-app/settings' {
 		 * Turn decorative letters into plain ones and remove decorative symbols.
 		 */
 		"groupDm.noFancy": boolean;
+		/**
+		 * Characters to keep
+		 *
+		 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+		 */
+		"groupDm.keptCharacters": string;
 		/**
 		 * Replace hyphens with spaces
 		 */
