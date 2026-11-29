@@ -23,6 +23,8 @@ A channel shows its original name while its settings are open, so saving them do
 
 ## :gear: Settings
 
+**Characters to keep**, at the top, lists the characters that **Replace fancy Unicode** leaves as written, separated by commas. It starts with the `│, ┃, ・, ︙` separators; delete one to remove it from names, or add your own.
+
 Each kind of channel has its own settings:
 
 - Text channels, voice channels, forums and media channels
@@ -33,7 +35,7 @@ Each kind of channel has its own settings:
 For each of them:
 
 - **Replace fancy Unicode**: turns decorative letters into plain ones and removes decorative symbols. On by default.
-- **Characters to keep**: characters that **Replace fancy Unicode** leaves as written, separated by commas. It starts with the `│, ┃, ・, ︙` separators; delete one to remove it from names, or add your own.
+- **Own characters to keep**: a list that replaces the global one for this kind of channel. Empty by default, which uses the global list.
 - **Replace hyphens with spaces**: off by default.
 - **Letter case**: how names are capitalized.
     - **Unchanged**, the default.

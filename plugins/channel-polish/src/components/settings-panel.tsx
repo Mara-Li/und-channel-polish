@@ -19,13 +19,32 @@ function GlobalTransformPage({ section }: { section: SectionKey }) {
 	);
 }
 
+function GlobalKeptCharacters() {
+	const value = useSetting('keptCharacters');
+
+	return (
+		<ui.Section>
+			<ui.InputRow
+				label={messages.KEPT_CHARACTERS}
+				subLabel={messages.KEPT_CHARACTERS_SUBTITLE}
+				value={value}
+				onChange={(keptCharacters) => {
+					settings.keptCharacters = keptCharacters;
+				}}
+			/>
+		</ui.Section>
+	);
+}
+
 /**
- * @description The plugin's settings: the global ones of each kind of channel, then the server overrides.
+ * @description The plugin's settings: the global characters to keep, the global ones of each kind of channel, then the
+ * server overrides.
  * @returns The panel.
  */
 export function SettingsPanel() {
 	return (
 		<ui.Page>
+			<GlobalKeptCharacters />
 			<SectionRows
 				title={messages.GLOBAL_SETTINGS}
 				keys={Object.values(CHANNEL_TYPE_KEYS)}

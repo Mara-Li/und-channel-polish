@@ -132,6 +132,12 @@ declare module '@unbound-app/settings' {
 	/** The plugin's settings: reads apply defaults, and writes are validated and saved to its Bucket. */
 	export type Settings = {
 		/**
+		 * Characters to keep
+		 *
+		 * Fancy Unicode characters never replaced or removed, separated by commas.
+		 */
+		keptCharacters: string;
+		/**
 		 * Text channels
 		 */
 		readonly guildText: {
@@ -142,9 +148,9 @@ declare module '@unbound-app/settings' {
 			 */
 			noFancy: boolean;
 			/**
-			 * Characters to keep
+			 * Own characters to keep
 			 *
-			 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+			 * Replaces the global list here. Leave empty to use the global list.
 			 */
 			keptCharacters: string;
 			/**
@@ -167,9 +173,9 @@ declare module '@unbound-app/settings' {
 			 */
 			noFancy: boolean;
 			/**
-			 * Characters to keep
+			 * Own characters to keep
 			 *
-			 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+			 * Replaces the global list here. Leave empty to use the global list.
 			 */
 			keptCharacters: string;
 			/**
@@ -192,9 +198,9 @@ declare module '@unbound-app/settings' {
 			 */
 			noFancy: boolean;
 			/**
-			 * Characters to keep
+			 * Own characters to keep
 			 *
-			 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+			 * Replaces the global list here. Leave empty to use the global list.
 			 */
 			keptCharacters: string;
 			/**
@@ -217,9 +223,9 @@ declare module '@unbound-app/settings' {
 			 */
 			noFancy: boolean;
 			/**
-			 * Characters to keep
+			 * Own characters to keep
 			 *
-			 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+			 * Replaces the global list here. Leave empty to use the global list.
 			 */
 			keptCharacters: string;
 			/**
@@ -242,9 +248,9 @@ declare module '@unbound-app/settings' {
 			 */
 			noFancy: boolean;
 			/**
-			 * Characters to keep
+			 * Own characters to keep
 			 *
-			 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+			 * Replaces the global list here. Leave empty to use the global list.
 			 */
 			keptCharacters: string;
 			/**
@@ -267,9 +273,9 @@ declare module '@unbound-app/settings' {
 			 */
 			noFancy: boolean;
 			/**
-			 * Characters to keep
+			 * Own characters to keep
 			 *
-			 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+			 * Replaces the global list here. Leave empty to use the global list.
 			 */
 			keptCharacters: string;
 			/**
@@ -292,9 +298,9 @@ declare module '@unbound-app/settings' {
 			 */
 			noFancy: boolean;
 			/**
-			 * Characters to keep
+			 * Own characters to keep
 			 *
-			 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+			 * Replaces the global list here. Leave empty to use the global list.
 			 */
 			keptCharacters: string;
 			/**
@@ -317,9 +323,9 @@ declare module '@unbound-app/settings' {
 			 */
 			noFancy: boolean;
 			/**
-			 * Characters to keep
+			 * Own characters to keep
 			 *
-			 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+			 * Replaces the global list here. Leave empty to use the global list.
 			 */
 			keptCharacters: string;
 			/**
@@ -342,9 +348,9 @@ declare module '@unbound-app/settings' {
 			 */
 			noFancy: boolean;
 			/**
-			 * Characters to keep
+			 * Own characters to keep
 			 *
-			 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+			 * Replaces the global list here. Leave empty to use the global list.
 			 */
 			keptCharacters: string;
 			/**
@@ -361,6 +367,12 @@ declare module '@unbound-app/settings' {
 	/** Each setting and section by its dot-separated key. */
 	type SettingValues = {
 		/**
+		 * Characters to keep
+		 *
+		 * Fancy Unicode characters never replaced or removed, separated by commas.
+		 */
+		"keptCharacters": string;
+		/**
 		 * Text channels
 		 */
 		"guildText": Settings["guildText"];
@@ -371,9 +383,9 @@ declare module '@unbound-app/settings' {
 		 */
 		"guildText.noFancy": boolean;
 		/**
-		 * Characters to keep
+		 * Own characters to keep
 		 *
-		 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+		 * Replaces the global list here. Leave empty to use the global list.
 		 */
 		"guildText.keptCharacters": string;
 		/**
@@ -395,9 +407,9 @@ declare module '@unbound-app/settings' {
 		 */
 		"guildVoice.noFancy": boolean;
 		/**
-		 * Characters to keep
+		 * Own characters to keep
 		 *
-		 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+		 * Replaces the global list here. Leave empty to use the global list.
 		 */
 		"guildVoice.keptCharacters": string;
 		/**
@@ -419,9 +431,9 @@ declare module '@unbound-app/settings' {
 		 */
 		"guildForum.noFancy": boolean;
 		/**
-		 * Characters to keep
+		 * Own characters to keep
 		 *
-		 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+		 * Replaces the global list here. Leave empty to use the global list.
 		 */
 		"guildForum.keptCharacters": string;
 		/**
@@ -443,9 +455,9 @@ declare module '@unbound-app/settings' {
 		 */
 		"mediaChannel.noFancy": boolean;
 		/**
-		 * Characters to keep
+		 * Own characters to keep
 		 *
-		 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+		 * Replaces the global list here. Leave empty to use the global list.
 		 */
 		"mediaChannel.keptCharacters": string;
 		/**
@@ -467,9 +479,9 @@ declare module '@unbound-app/settings' {
 		 */
 		"guildCategory.noFancy": boolean;
 		/**
-		 * Characters to keep
+		 * Own characters to keep
 		 *
-		 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+		 * Replaces the global list here. Leave empty to use the global list.
 		 */
 		"guildCategory.keptCharacters": string;
 		/**
@@ -491,9 +503,9 @@ declare module '@unbound-app/settings' {
 		 */
 		"announcementThread.noFancy": boolean;
 		/**
-		 * Characters to keep
+		 * Own characters to keep
 		 *
-		 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+		 * Replaces the global list here. Leave empty to use the global list.
 		 */
 		"announcementThread.keptCharacters": string;
 		/**
@@ -515,9 +527,9 @@ declare module '@unbound-app/settings' {
 		 */
 		"publicThread.noFancy": boolean;
 		/**
-		 * Characters to keep
+		 * Own characters to keep
 		 *
-		 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+		 * Replaces the global list here. Leave empty to use the global list.
 		 */
 		"publicThread.keptCharacters": string;
 		/**
@@ -539,9 +551,9 @@ declare module '@unbound-app/settings' {
 		 */
 		"privateThread.noFancy": boolean;
 		/**
-		 * Characters to keep
+		 * Own characters to keep
 		 *
-		 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+		 * Replaces the global list here. Leave empty to use the global list.
 		 */
 		"privateThread.keptCharacters": string;
 		/**
@@ -563,9 +575,9 @@ declare module '@unbound-app/settings' {
 		 */
 		"groupDm.noFancy": boolean;
 		/**
-		 * Characters to keep
+		 * Own characters to keep
 		 *
-		 * Fancy Unicode characters that are never replaced or removed, separated by commas.
+		 * Replaces the global list here. Leave empty to use the global list.
 		 */
 		"groupDm.keptCharacters": string;
 		/**

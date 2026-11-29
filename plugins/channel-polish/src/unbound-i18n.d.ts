@@ -27,8 +27,12 @@ declare module '@unbound-app/i18n' {
 		readonly NO_FANCY_SUBTITLE: string;
 		/** Characters to keep */
 		readonly KEPT_CHARACTERS: string;
-		/** Fancy Unicode characters that are never replaced or removed, separated by commas. */
+		/** Fancy Unicode characters never replaced or removed, separated by commas. */
 		readonly KEPT_CHARACTERS_SUBTITLE: string;
+		/** Own characters to keep */
+		readonly KEPT_CHARACTERS_OVERRIDE: string;
+		/** Replaces the global list here. Leave empty to use the global list. */
+		readonly KEPT_CHARACTERS_OVERRIDE_SUBTITLE: string;
 		/** Replace hyphens with spaces */
 		readonly REPLACE_HYPHEN: string;
 		/** Letter case */

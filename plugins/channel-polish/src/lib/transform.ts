@@ -1,7 +1,10 @@
 /** The transforms applied to the names of one kind of channel. */
 export type ChannelTransforms = {
 	noFancy: boolean;
-	/** The characters `noFancy` leaves as written, such as `│, ┃`. Commas and spaces only separate them. */
+	/**
+	 * The characters `noFancy` leaves as written, such as `│, ┃`. Commas and spaces only separate them. In the
+	 * settings, an empty list follows the global one.
+	 */
 	keptCharacters: string;
 	replaceHyphen: boolean;
 	casing: 'none' | 'title' | 'capitalize';
@@ -10,7 +13,7 @@ export type ChannelTransforms = {
 /** The transforms of the channel types that have no setting, such as announcement and stage channels. */
 export const DEFAULT_TRANSFORMS: ChannelTransforms = {
 	noFancy: true,
-	keptCharacters: '│, ┃, ・, ︙',
+	keptCharacters: '',
 	replaceHyphen: false,
 	casing: 'none',
 };

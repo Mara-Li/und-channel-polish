@@ -1,4 +1,5 @@
 import { ui } from '@unbound-app/api';
+import { useSetting } from '@unbound-app/settings';
 import { messages } from '@unbound-app/i18n';
 
 import type { ChannelTransforms } from '~/lib/transform';
@@ -14,6 +15,8 @@ type TransformPageProps = {
  * @returns The page.
  */
 export function TransformPage({ value, onChange }: TransformPageProps) {
+	const globalCharacters = useSetting('keptCharacters');
+
 	return (
 		<ui.Page>
 			<ui.Section>
@@ -24,9 +27,10 @@ export function TransformPage({ value, onChange }: TransformPageProps) {
 					onValueChange={(noFancy: boolean) => onChange({ noFancy })}
 				/>
 				<ui.InputRow
-					label={messages.KEPT_CHARACTERS}
-					subLabel={messages.KEPT_CHARACTERS_SUBTITLE}
+					label={messages.KEPT_CHARACTERS_OVERRIDE}
+					subLabel={messages.KEPT_CHARACTERS_OVERRIDE_SUBTITLE}
 					value={value.keptCharacters}
+					placeholder={globalCharacters}
 					disabled={!value.noFancy}
 					onChange={(keptCharacters) => onChange({ keptCharacters })}
 				/>
