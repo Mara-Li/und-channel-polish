@@ -138,7 +138,8 @@ export function setServerTransforms(
  * @description Picks the transforms of a channel: its server's override when it has one, else the global settings.
  * @param type The channel's Discord type.
  * @param guildId The channel's server; none for a DM.
- * @returns The transforms, or `undefined` when the server shows its names unchanged.
+ * @returns The transforms, with the global characters to keep when their own list is empty, or `undefined` when the
+ * server shows its names unchanged.
  */
 export function resolveTransforms(
 	type: number | undefined,
@@ -150,7 +151,12 @@ export function resolveTransforms(
 
 	const key = CHANNEL_TYPE_KEYS[type as keyof typeof CHANNEL_TYPE_KEYS];
 
-	if (!key) return DEFAULT_TRANSFORMS;
+	let own = DEFAULT_TRANSFORMS;
 
-	return override && key !== 'groupDm' ? serverTransforms(override, key) : settings[key];
+	if (key) {
+		own =
+			override && key !== 'groupDm' ? serverTransforms(override, key) : globalTransforms(key);
+	}
+
+	return { ...own, keptCharacters: own.keptCharacters.trim() || settings.keptCharacters };
 }

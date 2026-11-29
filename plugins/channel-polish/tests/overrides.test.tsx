@@ -94,6 +94,28 @@ describe('server overrides', () => {
 		await stopPlugin();
 	});
 
+	test('follows the global characters to keep until a kind of channel has its own', async () => {
+		here.name = '꒰general꒱';
+		elsewhere.name = '꒰general꒱';
+		await start();
+		addServer('100');
+
+		settings.keptCharacters = '꒰';
+		expect(here.name).toBe('꒰general');
+		expect(elsewhere.name).toBe('꒰general');
+
+		settings.guildText.keptCharacters = '꒱';
+		expect(elsewhere.name).toBe('general꒱');
+		expect(here.name).toBe('꒰general');
+
+		setServerTransforms('100', 'guildText', { keptCharacters: '꒰, ꒱' });
+		expect(here.name).toBe('꒰general꒱');
+
+		settings.guildText.keptCharacters = '';
+		expect(elsewhere.name).toBe('꒰general');
+		await stopPlugin();
+	});
+
 	test('keeps the settings of a server added twice', async () => {
 		await start();
 		addServer('100');

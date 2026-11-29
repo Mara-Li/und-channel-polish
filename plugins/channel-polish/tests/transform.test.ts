@@ -2,7 +2,9 @@ import { describe, expect, test } from 'bun:test';
 
 import { DEFAULT_TRANSFORMS, transformChannelName } from '../src/lib/transform';
 
-const keepFancy = { ...DEFAULT_TRANSFORMS, noFancy: false };
+// The transforms as the default settings resolve them.
+const defaults = { ...DEFAULT_TRANSFORMS, keptCharacters: '│, ┃, ・, ︙' };
+const keepFancy = { ...defaults, noFancy: false };
 
 describe('transformChannelName', () => {
 	test.each([
@@ -14,13 +16,13 @@ describe('transformChannelName', () => {
 		['été-€', 'été-€'],
 		['👩‍💻 dev', '👩‍💻 dev'],
 	])('replaces the fancy Unicode of %s', (name, expected) => {
-		expect(transformChannelName(name, DEFAULT_TRANSFORMS)).toBe(expected);
+		expect(transformChannelName(name, defaults)).toBe(expected);
 	});
 
 	test.each(['💬|general', '💬│general', '💬┃general', '💬・general', '💬︙general'])(
 		'keeps the separator of %s',
 		(name) => {
-			expect(transformChannelName(name, DEFAULT_TRANSFORMS)).toBe(name);
+			expect(transformChannelName(name, defaults)).toBe(name);
 		},
 	);
 
@@ -46,7 +48,7 @@ describe('transformChannelName', () => {
 	});
 
 	test('keeps the original when nothing would be left', () => {
-		expect(transformChannelName('꒰꒱', DEFAULT_TRANSFORMS)).toBe('꒰꒱');
+		expect(transformChannelName('꒰꒱', defaults)).toBe('꒰꒱');
 	});
 
 	test('keeps fancy Unicode when asked', () => {

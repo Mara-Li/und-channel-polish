@@ -4,6 +4,12 @@ import { defineSettings, setting } from '@unbound-app/settings/schema';
 // choice. Keep every section written out here: the build only reads the message keys inside `defineSettings(...)`, so a
 // shared helper would make it report them as unused and stop checking that they exist.
 export default defineSettings({
+	// The list every section follows while its own is empty.
+	keptCharacters: setting.string({
+		default: '│, ┃, ・, ︙',
+		title: 'KEPT_CHARACTERS',
+		subtitle: 'KEPT_CHARACTERS_SUBTITLE',
+	}),
 	guildText: setting.section(
 		{ title: 'GUILD_TEXT', displayAs: 'collapsible' },
 		{
@@ -13,9 +19,9 @@ export default defineSettings({
 				subtitle: 'NO_FANCY_SUBTITLE',
 			}),
 			keptCharacters: setting.string({
-				default: '│, ┃, ・, ︙',
-				title: 'KEPT_CHARACTERS',
-				subtitle: 'KEPT_CHARACTERS_SUBTITLE',
+				default: '',
+				title: 'KEPT_CHARACTERS_OVERRIDE',
+				subtitle: 'KEPT_CHARACTERS_OVERRIDE_SUBTITLE',
 			}),
 			replaceHyphen: setting.boolean({ default: false, title: 'REPLACE_HYPHEN' }),
 			casing: setting.choice({
@@ -42,9 +48,9 @@ export default defineSettings({
 				subtitle: 'NO_FANCY_SUBTITLE',
 			}),
 			keptCharacters: setting.string({
-				default: '│, ┃, ・, ︙',
-				title: 'KEPT_CHARACTERS',
-				subtitle: 'KEPT_CHARACTERS_SUBTITLE',
+				default: '',
+				title: 'KEPT_CHARACTERS_OVERRIDE',
+				subtitle: 'KEPT_CHARACTERS_OVERRIDE_SUBTITLE',
 			}),
 			replaceHyphen: setting.boolean({ default: false, title: 'REPLACE_HYPHEN' }),
 			casing: setting.choice({
@@ -71,9 +77,9 @@ export default defineSettings({
 				subtitle: 'NO_FANCY_SUBTITLE',
 			}),
 			keptCharacters: setting.string({
-				default: '│, ┃, ・, ︙',
-				title: 'KEPT_CHARACTERS',
-				subtitle: 'KEPT_CHARACTERS_SUBTITLE',
+				default: '',
+				title: 'KEPT_CHARACTERS_OVERRIDE',
+				subtitle: 'KEPT_CHARACTERS_OVERRIDE_SUBTITLE',
 			}),
 			replaceHyphen: setting.boolean({ default: false, title: 'REPLACE_HYPHEN' }),
 			casing: setting.choice({
@@ -100,9 +106,9 @@ export default defineSettings({
 				subtitle: 'NO_FANCY_SUBTITLE',
 			}),
 			keptCharacters: setting.string({
-				default: '│, ┃, ・, ︙',
-				title: 'KEPT_CHARACTERS',
-				subtitle: 'KEPT_CHARACTERS_SUBTITLE',
+				default: '',
+				title: 'KEPT_CHARACTERS_OVERRIDE',
+				subtitle: 'KEPT_CHARACTERS_OVERRIDE_SUBTITLE',
 			}),
 			replaceHyphen: setting.boolean({ default: false, title: 'REPLACE_HYPHEN' }),
 			casing: setting.choice({
@@ -129,9 +135,9 @@ export default defineSettings({
 				subtitle: 'NO_FANCY_SUBTITLE',
 			}),
 			keptCharacters: setting.string({
-				default: '│, ┃, ・, ︙',
-				title: 'KEPT_CHARACTERS',
-				subtitle: 'KEPT_CHARACTERS_SUBTITLE',
+				default: '',
+				title: 'KEPT_CHARACTERS_OVERRIDE',
+				subtitle: 'KEPT_CHARACTERS_OVERRIDE_SUBTITLE',
 			}),
 			replaceHyphen: setting.boolean({ default: false, title: 'REPLACE_HYPHEN' }),
 			casing: setting.choice({
@@ -158,9 +164,9 @@ export default defineSettings({
 				subtitle: 'NO_FANCY_SUBTITLE',
 			}),
 			keptCharacters: setting.string({
-				default: '│, ┃, ・, ︙',
-				title: 'KEPT_CHARACTERS',
-				subtitle: 'KEPT_CHARACTERS_SUBTITLE',
+				default: '',
+				title: 'KEPT_CHARACTERS_OVERRIDE',
+				subtitle: 'KEPT_CHARACTERS_OVERRIDE_SUBTITLE',
 			}),
 			replaceHyphen: setting.boolean({ default: false, title: 'REPLACE_HYPHEN' }),
 			casing: setting.choice({
@@ -187,9 +193,9 @@ export default defineSettings({
 				subtitle: 'NO_FANCY_SUBTITLE',
 			}),
 			keptCharacters: setting.string({
-				default: '│, ┃, ・, ︙',
-				title: 'KEPT_CHARACTERS',
-				subtitle: 'KEPT_CHARACTERS_SUBTITLE',
+				default: '',
+				title: 'KEPT_CHARACTERS_OVERRIDE',
+				subtitle: 'KEPT_CHARACTERS_OVERRIDE_SUBTITLE',
 			}),
 			replaceHyphen: setting.boolean({ default: false, title: 'REPLACE_HYPHEN' }),
 			casing: setting.choice({
@@ -216,9 +222,9 @@ export default defineSettings({
 				subtitle: 'NO_FANCY_SUBTITLE',
 			}),
 			keptCharacters: setting.string({
-				default: '│, ┃, ・, ︙',
-				title: 'KEPT_CHARACTERS',
-				subtitle: 'KEPT_CHARACTERS_SUBTITLE',
+				default: '',
+				title: 'KEPT_CHARACTERS_OVERRIDE',
+				subtitle: 'KEPT_CHARACTERS_OVERRIDE_SUBTITLE',
 			}),
 			replaceHyphen: setting.boolean({ default: false, title: 'REPLACE_HYPHEN' }),
 			casing: setting.choice({
@@ -245,9 +251,9 @@ export default defineSettings({
 				subtitle: 'NO_FANCY_SUBTITLE',
 			}),
 			keptCharacters: setting.string({
-				default: '│, ┃, ・, ︙',
-				title: 'KEPT_CHARACTERS',
-				subtitle: 'KEPT_CHARACTERS_SUBTITLE',
+				default: '',
+				title: 'KEPT_CHARACTERS_OVERRIDE',
+				subtitle: 'KEPT_CHARACTERS_OVERRIDE_SUBTITLE',
 			}),
 			replaceHyphen: setting.boolean({ default: false, title: 'REPLACE_HYPHEN' }),
 			casing: setting.choice({
