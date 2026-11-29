@@ -10,6 +10,8 @@
 	"GROUP_DM": "Group DMs",
 	"NO_FANCY": "Replace fancy Unicode",
 	"NO_FANCY_SUBTITLE": "Turn decorative letters into plain ones and remove decorative symbols.",
+	"KEPT_CHARACTERS": "Characters to keep",
+	"KEPT_CHARACTERS_SUBTITLE": "Fancy Unicode characters that are never replaced or removed, separated by commas.",
 	"REPLACE_HYPHEN": "Replace hyphens with spaces",
 	"CASING": "Letter case",
 	"CASING_NONE": "Unchanged",

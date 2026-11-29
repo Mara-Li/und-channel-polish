@@ -1,5 +1,6 @@
 import { flux, render, startPlugin, stopPlugin } from '@unbound-app/api/testing';
 import { settings } from '@unbound-app/settings';
+import { storage } from '@unbound-app/api';
 import { beforeEach, describe, expect, test } from 'bun:test';
 
 import { searchGuilds } from '../src/lib/guilds';
@@ -10,6 +11,7 @@ import {
 	setServerEnabled,
 	setServerTransforms,
 } from '../src/lib/overrides';
+import { registerChannelRecords } from './records';
 
 type Channel = { id: string; type: number; guild_id: string | null; name: string };
 
@@ -28,6 +30,7 @@ beforeEach(() => {
 		'200': { id: '200', name: 'Aardvark', icon: null },
 	};
 
+	registerChannelRecords();
 	flux.seed({
 		Channel: { getChannel: (id: string) => channels[id], emitChange: () => {} },
 		GuildChannel: {},
@@ -76,6 +79,20 @@ describe('server overrides', () => {
 		addServer('100');
 
 		expect(here.name).toBe('general chat');
+		await stopPlugin();
+	});
+
+	test('keeps the separators of a server saved without that setting', async () => {
+		here.name = '💬┃general';
+		await start();
+		storage.getBucket(addon.id).set('servers', {
+			'100': {
+				enabled: true,
+				transforms: { guildText: { noFancy: true, replaceHyphen: false, casing: 'none' } },
+			},
+		});
+
+		expect(here.name).toBe('💬┃general');
 		await stopPlugin();
 	});
 

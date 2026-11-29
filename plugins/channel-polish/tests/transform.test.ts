@@ -10,16 +10,43 @@ describe('transformChannelName', () => {
 		['𝕘𝕖𝕟𝕖𝕣𝕒𝕝', 'general'],
 		['ⓖⓔⓝⓔⓡⓐⓛ', 'general'],
 		['ɢᴇɴᴇʀᴀʟ', 'general'],
-		['💬・general', '💬general'],
-		['┃general', 'general'],
+		['꒰general꒱', 'general'],
 		['été-€', 'été-€'],
 		['👩‍💻 dev', '👩‍💻 dev'],
 	])('replaces the fancy Unicode of %s', (name, expected) => {
 		expect(transformChannelName(name, DEFAULT_TRANSFORMS)).toBe(expected);
 	});
 
+	test.each(['💬|general', '💬│general', '💬┃general', '💬・general'])(
+		'keeps the separator of %s',
+		(name) => {
+			expect(transformChannelName(name, DEFAULT_TRANSFORMS)).toBe(name);
+		},
+	);
+
+	test.each(['💬│general', '💬┃general', '💬・general'])(
+		'removes the separator of %s once it is no longer kept',
+		(name) => {
+			const transforms = { ...DEFAULT_TRANSFORMS, keptCharacters: '' };
+
+			expect(transformChannelName(name, transforms)).toBe('💬general');
+		},
+	);
+
+	test.each([
+		['『, 』, 𝕏', '『𝕏』-𝗮', '『𝕏』-a'],
+		['꒰꒱', '꒰𝗮꒱', '꒰a꒱'],
+		[' ж ,,', 'ж-д', 'ж-'],
+		['é', 'é-𝗮', 'é-a'],
+		['・', '💬･general', '💬・general'],
+	])('keeps the characters of "%s" in %s', (keptCharacters, name, expected) => {
+		const transforms = { ...DEFAULT_TRANSFORMS, keptCharacters };
+
+		expect(transformChannelName(name, transforms)).toBe(expected);
+	});
+
 	test('keeps the original when nothing would be left', () => {
-		expect(transformChannelName('┃┃', DEFAULT_TRANSFORMS)).toBe('┃┃');
+		expect(transformChannelName('꒰꒱', DEFAULT_TRANSFORMS)).toBe('꒰꒱');
 	});
 
 	test('keeps fancy Unicode when asked', () => {

@@ -1,4 +1,4 @@
-import { flux, patcher, storage } from '@unbound-app/api';
+import { flux, metro, patcher, storage } from '@unbound-app/api';
 
 import { resolveTransforms } from '~/lib/overrides';
 import { transformChannelName } from '~/lib/transform';
@@ -15,6 +15,13 @@ type ChannelStore = {
 	getMutablePrivateChannels(): ChannelsById;
 };
 
+// The class every channel record extends. Its `merge`, `set` and `toJS` read `name` to build a copy.
+type ChannelRecords = {
+	ChannelRecordBase?: {
+		prototype: Record<'merge' | 'set' | 'toJS', (...args: unknown[]) => unknown>;
+	};
+};
+
 // `getChannels` groups a guild's channels by kind, such as `SELECTABLE` and `VOCAL`.
 type GuildChannelStore = {
 	getChannels(guildId: string): Record<string, unknown>;
@@ -25,6 +32,8 @@ const originals = new Map<Channel, () => string>();
 
 // The channel whose settings are open, which shows its original name so saving does not rename it.
 let editing: string | null = null;
+// Above zero while Discord copies a record, so the copy gets the original name.
+let copying = 0;
 // Changes with the settings, so each record transforms its name again.
 let generation = 0;
 
@@ -38,7 +47,7 @@ function patchChannel(channel: Channel | undefined): void {
 		configurable: true,
 		enumerable: true,
 		get() {
-			if (channel.id === editing) return original;
+			if (copying > 0 || channel.id === editing) return original;
 
 			if (shown?.generation !== generation || shown.source !== original) {
 				const transforms = resolveTransforms(channel.type, channel.guild_id);
@@ -68,6 +77,31 @@ function patchChannelGroups(groups: Record<string, unknown> | undefined): void {
 	}
 }
 
+// A copy made from a transformed name would keep it as its real name, which Discord then saves.
+function patchRecordCopies(): boolean {
+	const records = metro.findByFilePath('records/ChannelRecord.tsx') as ChannelRecords | undefined;
+	const prototype = records?.ChannelRecordBase?.prototype;
+
+	if (!prototype) {
+		console.warn('Channel Polish: Discord moved the channel records, so names are not transformed.');
+		return false;
+	}
+
+	for (const method of ['merge', 'set', 'toJS'] as const) {
+		patcher.instead(prototype, method, ({ args, original }) => {
+			copying++;
+
+			try {
+				return original(...args);
+			} finally {
+				copying--;
+			}
+		});
+	}
+
+	return true;
+}
+
 function getChannelStore(): ChannelStore {
 	return flux.getStore('Channel') as unknown as ChannelStore;
 }
@@ -78,6 +112,8 @@ function getChannelStore(): ChannelStore {
  * while a channel's settings are open.
  */
 export function patchChannelNames(): void {
+	if (!patchRecordCopies()) return;
+
 	const ChannelStore = getChannelStore();
 	const GuildChannelStore = flux.getStore('GuildChannel') as unknown as
 		| GuildChannelStore

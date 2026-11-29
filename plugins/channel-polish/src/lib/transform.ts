@@ -1,6 +1,8 @@
 /** The transforms applied to the names of one kind of channel. */
 export type ChannelTransforms = {
 	noFancy: boolean;
+	/** The characters `noFancy` leaves as written, such as `│, ┃`. Commas and spaces only separate them. */
+	keptCharacters: string;
 	replaceHyphen: boolean;
 	casing: 'none' | 'title' | 'capitalize';
 };
@@ -8,6 +10,7 @@ export type ChannelTransforms = {
 /** The transforms of the channel types that have no setting, such as announcement and stage channels. */
 export const DEFAULT_TRANSFORMS: ChannelTransforms = {
 	noFancy: true,
+	keptCharacters: '│, ┃, ・',
 	replaceHyphen: false,
 	casing: 'none',
 };
@@ -83,15 +86,35 @@ function isKept(character: string): boolean {
 	return KEPT_RANGES.some(([start, end]) => point >= start && point <= end);
 }
 
-// Decorative letters become plain ones, and characters outside the kept ranges go.
-function uniformizeFancy(value: string): string {
+// Decorative letters become plain ones, and characters outside the kept ranges go. The user's characters stay as
+// written, and also when another character normalizes to one of them.
+function uniformizeFancy(value: string, keptCharacters: string): string {
+	const chosen = new Set(keptCharacters.replace(/[,\s]/g, ''));
 	let result = '';
+	// The characters since the last chosen one, normalized together so combining marks compose.
+	let pending = '';
 
-	for (const raw of value.normalize('NFKC')) {
-		const character = SMALL_CAPS[raw] ?? raw;
+	function flush() {
+		for (const raw of pending.normalize('NFKC')) {
+			const character = SMALL_CAPS[raw] ?? raw;
 
-		if (isKept(character)) result += character;
+			if (chosen.has(raw)) result += raw;
+			else if (isKept(character)) result += character;
+		}
+
+		pending = '';
 	}
+
+	for (const character of value) {
+		if (chosen.has(character)) {
+			flush();
+			result += character;
+		} else {
+			pending += character;
+		}
+	}
+
+	flush();
 
 	return result || value;
 }
@@ -119,9 +142,9 @@ function capitalize(value: string): string {
  */
 export function transformChannelName(
 	name: string,
-	{ noFancy, replaceHyphen, casing }: ChannelTransforms,
+	{ noFancy, keptCharacters, replaceHyphen, casing }: ChannelTransforms,
 ): string {
-	let next = noFancy ? uniformizeFancy(name) : name;
+	let next = noFancy ? uniformizeFancy(name, keptCharacters) : name;
 
 	if (replaceHyphen) next = next.replace(/-/g, ' ');
 

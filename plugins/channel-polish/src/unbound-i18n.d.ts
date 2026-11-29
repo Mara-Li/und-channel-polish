@@ -25,6 +25,10 @@ declare module '@unbound-app/i18n' {
 		readonly NO_FANCY: string;
 		/** Turn decorative letters into plain ones and remove decorative symbols. */
 		readonly NO_FANCY_SUBTITLE: string;
+		/** Characters to keep */
+		readonly KEPT_CHARACTERS: string;
+		/** Fancy Unicode characters that are never replaced or removed, separated by commas. */
+		readonly KEPT_CHARACTERS_SUBTITLE: string;
 		/** Replace hyphens with spaces */
 		readonly REPLACE_HYPHEN: string;
 		/** Letter case */

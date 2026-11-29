@@ -57,9 +57,9 @@ function update(guildId: string, change: (override: ServerOverride) => ServerOve
 }
 
 function globalTransforms(key: SectionKey): ChannelTransforms {
-	const { noFancy, replaceHyphen, casing } = settings[key];
+	const { noFancy, keptCharacters, replaceHyphen, casing } = settings[key];
 
-	return { noFancy, replaceHyphen, casing };
+	return { noFancy, keptCharacters, replaceHyphen, casing };
 }
 
 /**
@@ -108,7 +108,10 @@ export function serverTransforms(
 	override: ServerOverride,
 	key: ServerSectionKey,
 ): ChannelTransforms {
-	return override.transforms[key] ?? globalTransforms(key);
+	const own = override.transforms[key];
+
+	// A server saved by an earlier version lacks the newer transforms, which take their default.
+	return own ? { ...DEFAULT_TRANSFORMS, ...own } : globalTransforms(key);
 }
 
 /**
