@@ -1,25 +1,26 @@
-import { flux, metro, patcher, storage } from '@unbound-app/api';
+// The patching method of Unbound's Clean Channel Names.
+import { flux, patcher, storage } from '@unbound-app/api';
 
 import { resolveTransforms } from '~/lib/overrides';
 import { transformChannelName } from '~/lib/transform';
 
 type Channel = { id: string; type?: number; name?: string; guild_id?: string | null };
 
-type ChannelsById = Record<string, Channel | undefined>;
+const ORIGINAL = Symbol.for('mara-li.channel-polish.original');
+
+const SHOWN = Symbol.for('mara-li.channel-polish.shown');
+
+type Shown = { generation: number; source: string; value: string };
+
+type PolishedChannel = Channel & { [ORIGINAL]?: string; [SHOWN]?: Shown };
+
+type ChannelsById = Record<string, PolishedChannel | undefined>;
 
 type ChannelStore = {
-	emitChange(): void;
-	getChannel(id: string): Channel | undefined;
+	getChannel(id: string): PolishedChannel | undefined;
 	getMutableGuildChannelsForGuild(guildId: string): ChannelsById;
 	getMutableBasicGuildChannelsForGuild(guildId: string): ChannelsById;
 	getMutablePrivateChannels(): ChannelsById;
-};
-
-// The class every channel record extends. Its `merge`, `set` and `toJS` read `name` to build a copy.
-type ChannelRecords = {
-	ChannelRecordBase?: {
-		prototype: Record<'merge' | 'set' | 'toJS', (...args: unknown[]) => unknown>;
-	};
 };
 
 // `getChannels` groups a guild's channels by kind, such as `SELECTABLE` and `VOCAL`.
@@ -27,42 +28,39 @@ type GuildChannelStore = {
 	getChannels(guildId: string): Record<string, unknown>;
 };
 
-/** Reads the name Discord gave each patched record. */
-const originals = new Map<Channel, () => string>();
+const polished = new Set<PolishedChannel>();
 
 // The channel whose settings are open, which shows its original name so saving does not rename it.
 let editing: string | null = null;
-// Above zero while Discord copies a record, so the copy gets the original name.
-let copying = 0;
 // Changes with the settings, so each record transforms its name again.
 let generation = 0;
 
-function patchChannel(channel: Channel | undefined): void {
-	if (!channel || typeof channel.name !== 'string' || originals.has(channel)) return;
+function patchChannel(channel: PolishedChannel | undefined): void {
+	if (!channel || typeof channel.name !== 'string' || ORIGINAL in channel) return;
 
-	let original = channel.name;
-	let shown: { generation: number; source: string; value: string } | undefined;
-
+	channel[ORIGINAL] = channel.name;
 	Object.defineProperty(channel, 'name', {
 		configurable: true,
 		enumerable: true,
-		get() {
-			if (copying > 0 || channel.id === editing) return original;
+		get(this: PolishedChannel) {
+			const original = this[ORIGINAL] ?? '';
+			const shown = this[SHOWN];
 
-			if (shown?.generation !== generation || shown.source !== original) {
-				const transforms = resolveTransforms(channel.type, channel.guild_id);
-				const value = transforms ? transformChannelName(original, transforms) : original;
+			if (shown?.generation === generation && shown.source === original) return shown.value;
 
-				shown = { generation, source: original, value };
-			}
+			const transforms =
+				this.id === editing ? undefined : resolveTransforms(this.type, this.guild_id);
+			const value = transforms ? transformChannelName(original, transforms) : original;
 
-			return shown.value;
+			this[SHOWN] = { generation, source: original, value };
+
+			return value;
 		},
-		set(value: string) {
-			original = value;
+		set(this: PolishedChannel, value: string) {
+			this[ORIGINAL] = value;
 		},
 	});
-	originals.set(channel, () => original);
+	polished.add(channel);
 }
 
 function patchChannelsById(channels: ChannelsById | undefined): void {
@@ -73,65 +71,26 @@ function patchChannelGroups(groups: Record<string, unknown> | undefined): void {
 	for (const group of Object.values(groups ?? {})) {
 		if (!Array.isArray(group)) continue;
 
-		for (const entry of group) patchChannel((entry as { channel?: Channel })?.channel);
+		for (const entry of group) patchChannel((entry as { channel?: PolishedChannel })?.channel);
 	}
-}
-
-// A copy made from a transformed name would keep it as its real name, which Discord then saves.
-function patchRecordCopies(): boolean {
-	const records = metro.findByFilePath('records/ChannelRecord.tsx') as ChannelRecords | undefined;
-	const prototype = records?.ChannelRecordBase?.prototype;
-
-	if (!prototype) {
-		console.warn('Channel Polish: Discord moved the channel records, so names are not transformed.');
-		return false;
-	}
-
-	for (const method of ['merge', 'set', 'toJS'] as const) {
-		patcher.instead(prototype, method, ({ args, original }) => {
-			copying++;
-
-			try {
-				return original(...args);
-			} finally {
-				copying--;
-			}
-		});
-	}
-
-	return true;
-}
-
-function getChannelStore(): ChannelStore {
-	return flux.getStore('Channel') as unknown as ChannelStore;
 }
 
 /**
  * @description Shows channel names transformed. Patches the `ChannelStore` and `GuildChannelStore` getters to give each
- * channel record they return a `name` getter, patches the records a channel update replaces, and shows the original name
- * while a channel's settings are open.
+ * channel record they return a `name` getter that transforms the name it keeps, patches the records a channel update
+ * replaces, and shows the original name while a channel's settings are open.
+ * @returns A function that stops following setting changes.
  */
-export function patchChannelNames(): void {
-	if (!patchRecordCopies()) return;
-
-	const ChannelStore = getChannelStore();
+export function patchChannelNames(): () => void {
+	const ChannelStore = flux.getStore('Channel') as unknown as ChannelStore;
 	const GuildChannelStore = flux.getStore('GuildChannel') as unknown as
 		| GuildChannelStore
 		| undefined;
 
-	function refresh() {
-		generation++;
-		ChannelStore.emitChange();
-	}
-
-	// The cached names stay valid: the getter checks `editing` before reading them, so a redraw is enough.
-	function edit(channelId: string | null) {
-		editing = channelId;
-		ChannelStore.emitChange();
-	}
-
 	patcher.after(ChannelStore, 'getChannel', ({ result }) => {
-		patchChannel(result as Channel | undefined);
+		patchChannel(result as PolishedChannel | undefined);
+
+		return result;
 	});
 
 	for (const getter of [
@@ -143,12 +102,16 @@ export function patchChannelNames(): void {
 
 		patcher.after(ChannelStore, getter, ({ result }) => {
 			patchChannelsById(result as ChannelsById | undefined);
+
+			return result;
 		});
 	}
 
 	if (typeof GuildChannelStore?.getChannels === 'function') {
 		patcher.after(GuildChannelStore, 'getChannels', ({ result }) => {
 			patchChannelGroups(result as Record<string, unknown> | undefined);
+
+			return result;
 		});
 	}
 
@@ -167,28 +130,42 @@ export function patchChannelNames(): void {
 	}
 
 	flux.onAction('CHANNEL_SETTINGS_INIT', (action) => {
-		edit((action as { channelId?: string }).channelId ?? null);
+		editing = (action as { channelId?: string }).channelId ?? null;
+		generation++;
 	});
-	flux.onAction('CHANNEL_SETTINGS_CLOSE', () => edit(null));
+	flux.onAction('CHANNEL_SETTINGS_CLOSE', () => {
+		editing = null;
+		generation++;
+	});
 
-	storage.onChange(({ store }) => store === addon.id, refresh);
-	refresh();
+	// A restart reads the settings again.
+	generation++;
+
+	return storage.onChange(
+		({ store }) => store === addon.id,
+		() => {
+			generation++;
+		},
+	);
 }
 
 /**
  * @description Gives every patched channel record back its plain `name`.
  */
 export function restoreChannelNames(): void {
-	for (const [channel, readOriginal] of originals) {
+	for (const channel of polished) {
+		const original = channel[ORIGINAL];
+
+		delete channel[ORIGINAL];
+		delete channel[SHOWN];
 		Object.defineProperty(channel, 'name', {
 			configurable: true,
 			enumerable: true,
 			writable: true,
-			value: readOriginal(),
+			value: original,
 		});
 	}
 
-	originals.clear();
+	polished.clear();
 	editing = null;
-	getChannelStore().emitChange();
 }

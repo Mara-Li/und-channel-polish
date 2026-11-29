@@ -13,7 +13,7 @@ export default defineSettings({
 				subtitle: 'NO_FANCY_SUBTITLE',
 			}),
 			keptCharacters: setting.string({
-				default: '│, ┃, ・',
+				default: '│, ┃, ・, ︙',
 				title: 'KEPT_CHARACTERS',
 				subtitle: 'KEPT_CHARACTERS_SUBTITLE',
 			}),
@@ -42,7 +42,7 @@ export default defineSettings({
 				subtitle: 'NO_FANCY_SUBTITLE',
 			}),
 			keptCharacters: setting.string({
-				default: '│, ┃, ・',
+				default: '│, ┃, ・, ︙',
 				title: 'KEPT_CHARACTERS',
 				subtitle: 'KEPT_CHARACTERS_SUBTITLE',
 			}),
@@ -71,7 +71,7 @@ export default defineSettings({
 				subtitle: 'NO_FANCY_SUBTITLE',
 			}),
 			keptCharacters: setting.string({
-				default: '│, ┃, ・',
+				default: '│, ┃, ・, ︙',
 				title: 'KEPT_CHARACTERS',
 				subtitle: 'KEPT_CHARACTERS_SUBTITLE',
 			}),
@@ -100,7 +100,7 @@ export default defineSettings({
 				subtitle: 'NO_FANCY_SUBTITLE',
 			}),
 			keptCharacters: setting.string({
-				default: '│, ┃, ・',
+				default: '│, ┃, ・, ︙',
 				title: 'KEPT_CHARACTERS',
 				subtitle: 'KEPT_CHARACTERS_SUBTITLE',
 			}),
@@ -129,7 +129,7 @@ export default defineSettings({
 				subtitle: 'NO_FANCY_SUBTITLE',
 			}),
 			keptCharacters: setting.string({
-				default: '│, ┃, ・',
+				default: '│, ┃, ・, ︙',
 				title: 'KEPT_CHARACTERS',
 				subtitle: 'KEPT_CHARACTERS_SUBTITLE',
 			}),
@@ -158,7 +158,7 @@ export default defineSettings({
 				subtitle: 'NO_FANCY_SUBTITLE',
 			}),
 			keptCharacters: setting.string({
-				default: '│, ┃, ・',
+				default: '│, ┃, ・, ︙',
 				title: 'KEPT_CHARACTERS',
 				subtitle: 'KEPT_CHARACTERS_SUBTITLE',
 			}),
@@ -187,7 +187,7 @@ export default defineSettings({
 				subtitle: 'NO_FANCY_SUBTITLE',
 			}),
 			keptCharacters: setting.string({
-				default: '│, ┃, ・',
+				default: '│, ┃, ・, ︙',
 				title: 'KEPT_CHARACTERS',
 				subtitle: 'KEPT_CHARACTERS_SUBTITLE',
 			}),
@@ -216,7 +216,7 @@ export default defineSettings({
 				subtitle: 'NO_FANCY_SUBTITLE',
 			}),
 			keptCharacters: setting.string({
-				default: '│, ┃, ・',
+				default: '│, ┃, ・, ︙',
 				title: 'KEPT_CHARACTERS',
 				subtitle: 'KEPT_CHARACTERS_SUBTITLE',
 			}),
@@ -245,7 +245,7 @@ export default defineSettings({
 				subtitle: 'NO_FANCY_SUBTITLE',
 			}),
 			keptCharacters: setting.string({
-				default: '│, ┃, ・',
+				default: '│, ┃, ・, ︙',
 				title: 'KEPT_CHARACTERS',
 				subtitle: 'KEPT_CHARACTERS_SUBTITLE',
 			}),

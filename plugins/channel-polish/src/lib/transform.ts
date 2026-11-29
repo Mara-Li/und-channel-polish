@@ -10,7 +10,7 @@ export type ChannelTransforms = {
 /** The transforms of the channel types that have no setting, such as announcement and stage channels. */
 export const DEFAULT_TRANSFORMS: ChannelTransforms = {
 	noFancy: true,
-	keptCharacters: '│, ┃, ・',
+	keptCharacters: '│, ┃, ・, ︙',
 	replaceHyphen: false,
 	casing: 'none',
 };
@@ -86,6 +86,9 @@ function isKept(character: string): boolean {
 	return KEPT_RANGES.some(([start, end]) => point >= start && point <= end);
 }
 
+// The vertical forms of punctuation, such as ︙. NFKC would write them out as the punctuation, so they go first.
+const VERTICAL_FORMS = /[︐-︙︰-﹏]/g;
+
 // Decorative letters become plain ones, and characters outside the kept ranges go. The user's characters stay as
 // written, and also when another character normalizes to one of them.
 function uniformizeFancy(value: string, keptCharacters: string): string {
@@ -95,7 +98,7 @@ function uniformizeFancy(value: string, keptCharacters: string): string {
 	let pending = '';
 
 	function flush() {
-		for (const raw of pending.normalize('NFKC')) {
+		for (const raw of pending.replace(VERTICAL_FORMS, '').normalize('NFKC')) {
 			const character = SMALL_CAPS[raw] ?? raw;
 
 			if (chosen.has(raw)) result += raw;

@@ -1,11 +1,10 @@
 ---
 banner: media/banner.png
-# Gallery: put the screenshots in media/, then uncomment and adapt.
-# media:
-#   - image: media/channel-list.png
-#     alt: The channel list with plain channel names
-#   - image: media/settings.png
-#     alt: The settings of each kind of channel
+media:
+  - image: media/before.jpg
+    alt: Before, a channel list with names written in decorative Unicode
+  - image: media/after.jpg
+    alt: After, the same channel list in plain text, with its emoji and separators
 ---
 
 Channel names written in decorative Unicode are hard to read, and awkward to type. Channel Polish shows them in plain text, the way you choose.
@@ -34,7 +33,7 @@ Each kind of channel has its own settings:
 For each of them:
 
 - **Replace fancy Unicode**: turns decorative letters into plain ones and removes decorative symbols. On by default.
-- **Characters to keep**: characters that **Replace fancy Unicode** leaves as written, separated by commas. It starts with the `│, ┃, ・` separators; delete one to remove it from names, or add your own.
+- **Characters to keep**: characters that **Replace fancy Unicode** leaves as written, separated by commas. It starts with the `│, ┃, ・, ︙` separators; delete one to remove it from names, or add your own.
 - **Replace hyphens with spaces**: off by default.
 - **Letter case**: how names are capitalized.
     - **Unchanged**, the default.

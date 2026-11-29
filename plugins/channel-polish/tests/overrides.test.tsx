@@ -11,7 +11,6 @@ import {
 	setServerEnabled,
 	setServerTransforms,
 } from '../src/lib/overrides';
-import { registerChannelRecords } from './records';
 
 type Channel = { id: string; type: number; guild_id: string | null; name: string };
 
@@ -30,7 +29,6 @@ beforeEach(() => {
 		'200': { id: '200', name: 'Aardvark', icon: null },
 	};
 
-	registerChannelRecords();
 	flux.seed({
 		Channel: { getChannel: (id: string) => channels[id], emitChange: () => {} },
 		GuildChannel: {},
