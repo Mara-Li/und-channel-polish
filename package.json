@@ -12,6 +12,7 @@
 		"build": "ubd build"
 	},
 	"devDependencies": {
-		"@unbound-app/cli": "latest"
+		"@unbound-app/cli": "latest",
+		"oxlint": "^1.95.0"
 	}
 }

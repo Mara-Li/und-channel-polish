@@ -1,0 +1,54 @@
+{
+  "version": 2,
+  "skills": {
+    "hermes-internals": {
+      "source": "marioparaschiv/unbound",
+      "commit": "cd022461c1d3e8ca5ef0660c5a4dca3e4bd8f20d",
+      "sourceType": "github",
+      "skillPath": "skills/hermes-internals/SKILL.md",
+      "computedHash": "d21aa370e24f36563349955d5055ffa2b1e785fa38a7042cb1c018b81ef6032e"
+    },
+    "react-native-internals": {
+      "source": "marioparaschiv/unbound",
+      "commit": "cd022461c1d3e8ca5ef0660c5a4dca3e4bd8f20d",
+      "sourceType": "github",
+      "skillPath": "skills/react-native-internals/SKILL.md",
+      "computedHash": "675c6988158e41cd8ad6c29c4cd8e237c5c2aa94f69e2177a6edab63e0abc815"
+    },
+    "unbound-cli": {
+      "source": "marioparaschiv/unbound",
+      "commit": "cd022461c1d3e8ca5ef0660c5a4dca3e4bd8f20d",
+      "sourceType": "github",
+      "skillPath": "skills/unbound-cli/SKILL.md",
+      "computedHash": "4f0cc4f92c9f2c2f3e4dd8049f463fb56a37e1e42bf13db69fdfdf787f834092"
+    },
+    "unbound-debugger": {
+      "source": "marioparaschiv/unbound",
+      "commit": "cd022461c1d3e8ca5ef0660c5a4dca3e4bd8f20d",
+      "sourceType": "github",
+      "skillPath": "skills/unbound-debugger/SKILL.md",
+      "computedHash": "f171204db279b3b1939f70db3ace2c1d24e9c6c4c470a06fb555af0711aaab37"
+    },
+    "unbound-patching": {
+      "source": "marioparaschiv/unbound",
+      "commit": "cd022461c1d3e8ca5ef0660c5a4dca3e4bd8f20d",
+      "sourceType": "github",
+      "skillPath": "skills/unbound-patching/SKILL.md",
+      "computedHash": "404f92e35b2e0c1cb78c00423c9c40eda6bb1d5350c80a4503ae33232d0c1499"
+    },
+    "unbound-plugins": {
+      "source": "marioparaschiv/unbound",
+      "commit": "cd022461c1d3e8ca5ef0660c5a4dca3e4bd8f20d",
+      "sourceType": "github",
+      "skillPath": "skills/unbound-plugins/SKILL.md",
+      "computedHash": "03b61227c9f60525c447016164a8aa7ea4436bef5b6c8a5d5d36fd7ab74e763e"
+    },
+    "vphone-ssh": {
+      "source": "marioparaschiv/unbound",
+      "commit": "cd022461c1d3e8ca5ef0660c5a4dca3e4bd8f20d",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/vphone-ssh/SKILL.md",
+      "computedHash": "0829f3893e5454fb6f86e1cce82424844c9a068d81b0e3ca717ad5b91b5f9c2d"
+    }
+  }
+}

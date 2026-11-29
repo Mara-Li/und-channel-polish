@@ -6,6 +6,7 @@
       "name": "channel-polish",
       "devDependencies": {
         "@unbound-app/cli": "latest",
+        "oxlint": "^1.95.0",
       },
     },
     "plugins/channel-polish": {
