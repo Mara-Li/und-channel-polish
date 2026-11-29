@@ -1,7 +1,16 @@
 {
 	"frontmatter": {
 		"banner": "media/banner.png",
-		"media": []
+		"media": [
+			{
+				"image": "media/before.jpg",
+				"alt": "Before, a channel list with names written in decorative Unicode"
+			},
+			{
+				"image": "media/after.jpg",
+				"alt": "After, the same channel list in plain text, with its emoji and separators"
+			}
+		]
 	},
 	"media": [
 		{
@@ -11,6 +20,22 @@
 			"height": 400,
 			"thumbhash": "lvUFIoBwd3dwd3d3j4/393c=",
 			"bytes": 8790
+		},
+		{
+			"path": "media/before.jpg",
+			"kind": "image",
+			"width": 994,
+			"height": 2133,
+			"thumbhash": "zvcBAwBrn3eHZYmsjH9k9KU=",
+			"bytes": 83634
+		},
+		{
+			"path": "media/after.jpg",
+			"kind": "image",
+			"width": 987,
+			"height": 2091,
+			"thumbhash": "zvcBAwB7n3eHdYqs/W5C+pM=",
+			"bytes": 73838
 		}
 	]
 }

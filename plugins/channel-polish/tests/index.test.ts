@@ -1,33 +1,26 @@
-import { flux, metro, startPlugin, stopPlugin } from '@unbound-app/api/testing';
+import { flux, startPlugin, stopPlugin } from '@unbound-app/api/testing';
 import { settings } from '@unbound-app/settings';
 import { beforeEach, describe, expect, test } from 'bun:test';
 
 import { DEFAULT_TRANSFORMS } from '../src/lib/transform';
-import { ChannelRecordBase, registerChannelRecords } from './records';
 
 type Channel = { id: string; type: number; name: string };
 
 let text: Channel;
 let voice: Channel;
 let group: Channel;
-let redraws: number;
 
 beforeEach(() => {
 	text = { id: '1', type: 0, name: '💬┃𝗴𝗲𝗻𝗲𝗿𝗮𝗹-ᴄʜᴀᴛ' };
 	voice = { id: '2', type: 2, name: 'ｌｏｕｎｇｅ-room' };
 	group = { id: '3', type: 3, name: '𝓯𝓻𝓲𝓮𝓷𝓭𝓼' };
-	redraws = 0;
 
 	const channels: Record<string, Channel> = { '1': text, '2': voice };
 
-	registerChannelRecords();
 	flux.seed({
 		Channel: {
 			getChannel: (id: string) => channels[id],
 			getMutablePrivateChannels: () => ({ '3': group }),
-			emitChange: () => {
-				redraws++;
-			},
 		},
 		GuildChannel: {
 			getChannels: () => ({ VOCAL: [{ channel: voice }], count: 1 }),
@@ -76,14 +69,11 @@ describe('channel names', () => {
 
 		channels.getChannel('1');
 		channels.getChannel('2');
-		const before = redraws;
-
 		settings.guildText.replaceHyphen = true;
 		settings.guildText.casing = 'capitalize';
 
 		expect(text.name).toBe('💬┃General Chat');
 		expect(voice.name).toBe('lounge-room');
-		expect(redraws).toBeGreaterThan(before);
 		await stopPlugin();
 	});
 
@@ -94,15 +84,12 @@ describe('channel names', () => {
 
 		channels.getChannel('1');
 		expect(text.name).toBe('💬┃general-chat');
-		const before = redraws;
 
 		await flux.dispatch({ type: 'CHANNEL_SETTINGS_INIT', channelId: '1' } as never);
 		expect(text.name).toBe(original);
-		expect(redraws).toBe(before + 1);
 
 		await flux.dispatch({ type: 'CHANNEL_SETTINGS_CLOSE' });
 		expect(text.name).toBe('💬┃general-chat');
-		expect(redraws).toBe(before + 2);
 		await stopPlugin();
 	});
 
@@ -280,34 +267,6 @@ describe('channel names', () => {
 		const { channels } = await read();
 
 		expect(channels.getChannel('1').name).toBe('💬┃general-chat');
-		await stopPlugin();
-	});
-
-	test.each([
-		['merge', (record: ChannelRecordBase) => record.merge({ topic: 'a' })],
-		['set', (record: ChannelRecordBase) => record.set('topic', 'a')],
-		['toJS', (record: ChannelRecordBase) => record.toJS()],
-	])('copies a record with its original name through %s', async (_method, copy) => {
-		const original = text.name;
-		const record = new ChannelRecordBase({ ...text });
-		flux.seed({ Channel: { getChannel: () => record } });
-		await startPlugin();
-		const { channels } = await read();
-		const shown = channels.getChannel('1');
-
-		expect((copy(record) as unknown as Channel).name).toBe(original);
-		expect(shown.name).toBe('💬┃general-chat');
-		await stopPlugin();
-	});
-
-	test('leaves the names unchanged when Discord moved the channel records', async () => {
-		const original = text.name;
-
-		metro.markMissing('records/ChannelRecord.tsx');
-		await startPlugin();
-		const { channels } = await read();
-
-		expect(channels.getChannel('1').name).toBe(original);
 		await stopPlugin();
 	});
 

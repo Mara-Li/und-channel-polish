@@ -17,14 +17,14 @@ describe('transformChannelName', () => {
 		expect(transformChannelName(name, DEFAULT_TRANSFORMS)).toBe(expected);
 	});
 
-	test.each(['💬|general', '💬│general', '💬┃general', '💬・general'])(
+	test.each(['💬|general', '💬│general', '💬┃general', '💬・general', '💬︙general'])(
 		'keeps the separator of %s',
 		(name) => {
 			expect(transformChannelName(name, DEFAULT_TRANSFORMS)).toBe(name);
 		},
 	);
 
-	test.each(['💬│general', '💬┃general', '💬・general'])(
+	test.each(['💬│general', '💬┃general', '💬・general', '💬︙general'])(
 		'removes the separator of %s once it is no longer kept',
 		(name) => {
 			const transforms = { ...DEFAULT_TRANSFORMS, keptCharacters: '' };

@@ -4,12 +4,15 @@ import { patchChannelNames, restoreChannelNames } from '~/patches';
 
 export { SettingsPanel } from '~/components/settings-panel';
 
+let stopFollowing: (() => void) | undefined;
+
 export function start() {
-	patchChannelNames();
+	stopFollowing = patchChannelNames();
 }
 
 export function stop() {
-	// Unpatch first, so the redraw `restoreChannelNames` asks for does not patch the records again.
+	stopFollowing?.();
+	stopFollowing = undefined;
 	patcher.unpatchAll();
 	restoreChannelNames();
 }
